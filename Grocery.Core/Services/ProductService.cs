@@ -17,7 +17,12 @@ namespace Grocery.Core.Services
         {
             return _productRepository.GetAll();
         }
-
+        public IEnumerable<Product> GetAvailableItemsFilter(IEnumerable<int> exclusiveIds)
+        {
+            //hier herbruik ik de bovenste getAll functie met wat extra checks 
+            // voor de stocks
+            return GetAll().Where(p => p.Stock > 0 && !exclusiveIds.Contains(p.Id));
+        }
         public Product Add(Product item)
         {
             throw new NotImplementedException();
